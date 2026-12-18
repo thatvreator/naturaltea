@@ -29,7 +29,7 @@ function apply(){
   });
   var s=state.sort;
   if(s==='name')view.sort(function(a,b){return a.name.localeCompare(b.name)});
-  else view.sort(function(a,b){return (b.brand==='Natural')-(a.brand==='Natural')||a.id-b.id});
+  else view.sort(function(a,b){return a.ord-b.ord});
   shown=0;$('grid').innerHTML='';more();
   $('count').textContent=view.length+" ta mahsulot topildi";
   $('empty').hidden=view.length>0;
@@ -37,7 +37,11 @@ function apply(){
 }
 function more(){
   var f=document.createDocumentFragment(),end=Math.min(shown+PAGE,view.length);
-  for(var i=shown;i<end;i++)f.appendChild(card(view[i]));
+  var grouped=!state.q.trim()&&!state.kind&&!state.brand&&state.sort==='def';
+  for(var i=shown;i<end;i++){
+    if(grouped&&(i===0||view[i-1].sec!==view[i].sec)){var h=document.createElement('h3');h.className='sec-title';h.textContent=view[i].sec;f.appendChild(h)}
+    f.appendChild(card(view[i]));
+  }
   $('grid').appendChild(f);shown=end;$('more').hidden=shown>=view.length;
 }
 function opts(sel,vals){vals.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;sel.appendChild(o)})}
@@ -55,7 +59,7 @@ function openM(p){
 }
 function closeM(){$('modal').hidden=true;document.body.style.overflow=''}
 
-fetch('data/products.json?v=6').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+fetch('data/products.json?v=7').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
   var cnt={};d.forEach(function(p){cnt[p.brand]=(cnt[p.brand]||0)+1});
   d.forEach(function(p){p.bgroup=cnt[p.brand]>=MINB?p.brand:'Boshqa brendlar';p.s=norm(p.name+' '+p.brand+' '+p.kind+' '+p.pack)});
   all=d;
