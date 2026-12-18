@@ -37,11 +37,7 @@ function apply(){
 }
 function more(){
   var f=document.createDocumentFragment(),end=Math.min(shown+PAGE,view.length);
-  var grouped=!state.q.trim()&&!state.kind&&!state.brand&&state.sort==='def';
-  for(var i=shown;i<end;i++){
-    if(grouped&&(i===0||view[i-1].sec!==view[i].sec)){var h=document.createElement('h3');h.className='sec-title';h.textContent=view[i].sec;f.appendChild(h)}
-    f.appendChild(card(view[i]));
-  }
+  for(var i=shown;i<end;i++)f.appendChild(card(view[i]));
   $('grid').appendChild(f);shown=end;$('more').hidden=shown>=view.length;
 }
 function opts(sel,vals){vals.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;sel.appendChild(o)})}
@@ -59,7 +55,7 @@ function openM(p){
 }
 function closeM(){$('modal').hidden=true;document.body.style.overflow=''}
 
-fetch('data/products.json?v=9').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+fetch('data/products.json?v=10').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
   var cnt={};d.forEach(function(p){cnt[p.brand]=(cnt[p.brand]||0)+1});
   d.forEach(function(p){p.bgroup=cnt[p.brand]>=MINB?p.brand:'Boshqa brendlar';p.s=norm(p.name+' '+p.brand+' '+p.kind+' '+p.pack)});
   all=d;
