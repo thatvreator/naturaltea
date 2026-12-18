@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natural Tea — choy katalogi</title>
+<meta name="description" content="Natural Tea: qora va yashil choy, kofe va boshqa mahsulotlar katalogi. Dona narxi, blokdagi soni va blok narxi.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#catalog" aria-label="Natural Tea"><img src="logo.png" alt="Natural Tea" width="72" height="76"></a>
+    <nav class="contacts" aria-label="Aloqa">
+      <a class="btn tg" href="https://t.me/teanaturaluz" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn ig" href="https://www.instagram.com/naturaltea.uz" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn ph" href="tel:+998999066662">+998 99 906 66 62</a>
+      <a class="btn ph" href="tel:+998775024444">+998 77 502 44 44</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <h1>Choy katalogi</h1>
+      <p>Har bir mahsulot uchun dona narxi, 1 blokdagi soni va blok narxi ko'rsatilgan. Buyurtma uchun bizga yozing yoki qo'ng'iroq qiling.</p>
+    </div>
+  </section>
+
+  <section id="catalog" class="wrap">
+    <div class="tools">
+      <label class="search"><span class="sr">Qidirish</span>
+        <input id="q" type="search" placeholder="Mahsulot nomi bo'yicha qidirish…" autocomplete="off">
+      </label>
+      <label class="sel"><span class="sr">Turi</span>
+        <select id="kind"><option value="">Barcha turlar</option></select>
+      </label>
+      <label class="sel"><span class="sr">Brend</span>
+        <select id="brand"><option value="">Barcha brendlar</option></select>
+      </label>
+      <label class="sel"><span class="sr">Saralash</span>
+        <select id="sort">
+          <option value="def">Odatiy tartib</option>
+          <option value="name">Nomi bo'yicha (A–Z)</option>
+          <option value="pa">Dona narxi: arzonroq</option>
+          <option value="pd">Dona narxi: qimmatroq</option>
+          <option value="ba">Blok narxi: arzonroq</option>
+          <option value="bd">Blok narxi: qimmatroq</option>
+        </select>
+      </label>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Brendlar"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="grid" class="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <p>Hech narsa topilmadi. Qidiruvni o'zgartirib ko'ring.</p>
+      <button class="btn solid" id="reset" type="button">Filtrlarni tozalash</button>
+    </div>
+    <div class="more"><button class="btn solid" id="more" type="button" hidden>Yana ko'rsatish</button></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="logo light"><img src="logo.png" alt="Natural Tea" width="96" height="101"></div>
+      <p>Sifatli choy, ulgurji va chakana. Narxlar so'mda, o'zgarishi mumkin. Aniq narxni telefon orqali tasdiqlang.</p>
+    </div>
+    <div class="flinks">
+      <a href="tel:+998999066662">+998 99 906 66 62</a>
+      <a href="tel:+998775024444">+998 77 502 44 44</a>
+      <a href="https://t.me/teanaturaluz" target="_blank" rel="noopener">Telegram: @teanaturaluz</a>
+      <a href="https://www.instagram.com/naturaltea.uz" target="_blank" rel="noopener">Instagram: @naturaltea.uz</a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="modal-box">
+    <button class="x" id="mx" type="button" aria-label="Yopish">×</button>
+    <div class="m-img" id="m-img"></div>
+    <div class="m-body">
+      <span class="tag" id="m-brand"></span>
+      <h2 id="m-title"></h2>
+      <dl class="prices" id="m-prices"></dl>
+      <div class="m-actions">
+        <a class="btn solid" id="m-tg" href="https://t.me/teanaturaluz" target="_blank" rel="noopener">Telegramda buyurtma</a>
+        <a class="btn out" href="tel:+998999066662">Qo'ng'iroq qilish</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
