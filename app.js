@@ -55,7 +55,7 @@ function openM(p){
 }
 function closeM(){$('modal').hidden=true;document.body.style.overflow=''}
 
-fetch('data/products.json?v=5').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+fetch('data/products.json?v=6').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
   var cnt={};d.forEach(function(p){cnt[p.brand]=(cnt[p.brand]||0)+1});
   d.forEach(function(p){p.bgroup=cnt[p.brand]>=MINB?p.brand:'Boshqa brendlar';p.s=norm(p.name+' '+p.brand+' '+p.kind+' '+p.pack)});
   all=d;
