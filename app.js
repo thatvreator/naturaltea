@@ -56,7 +56,7 @@ function openM(p){
   var rows=[['Dona narxi',fmt(p.price)],['1 blokda',p.qty+' dona'],['Blok narxi',fmt(p.block),1]];
   if(p.pack)rows.unshift(['Qadoq',p.pack]);
   $('m-prices').innerHTML=rows.map(function(r){return '<div'+(r[2]?' class="hl"':'')+'><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('');
-  $('m-tg').href='https://t.me/teanaturaluz';
+  $('m-tg').href='https://t.me/Fayzullo_adc?text='+encodeURIComponent('Assalomu alaykum! Buyurtma bermoqchiman: '+p.name+' ('+fmt(p.price)+', blok: '+p.qty+' dona, '+fmt(p.block)+')');
   $('modal').hidden=false;document.body.style.overflow='hidden';$('mx').focus();
 }
 function closeM(){$('modal').hidden=true;document.body.style.overflow=''}
