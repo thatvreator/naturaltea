@@ -6,30 +6,39 @@
 <title>Natural Tea — choy katalogi</title>
 <meta name="description" content="Natural Tea: qora va yashil choy, kofe va boshqa mahsulotlar katalogi. Dona narxi, blokdagi soni va blok narxi.">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
-<body>
+<body id="top">
+<div class="strip"><div class="wrap strip-in">
+  <span>Ulgurji va chakana choy</span>
+  <span class="strip-r"><a href="tel:+998999066662">+998 99 906 66 62</a><a href="tel:+998775024444">+998 77 502 44 44</a>
+  <a href="https://t.me/teanaturaluz" target="_blank" rel="noopener">Telegram</a><a href="https://www.instagram.com/naturaltea.uz" target="_blank" rel="noopener">Instagram</a></span>
+</div></div>
 <header class="top">
   <div class="wrap top-in">
-    <a class="logo" href="#catalog" aria-label="Natural Tea"><img src="logo.png" alt="Natural Tea" width="72" height="76"></a>
-    <nav class="contacts" aria-label="Aloqa">
-      <a class="btn tg" href="https://t.me/teanaturaluz" target="_blank" rel="noopener">Telegram</a>
-      <a class="btn ig" href="https://www.instagram.com/naturaltea.uz" target="_blank" rel="noopener">Instagram</a>
-      <a class="btn ph" href="tel:+998999066662">+998 99 906 66 62</a>
-      <a class="btn ph" href="tel:+998775024444">+998 77 502 44 44</a>
-    </nav>
+    <nav class="mnav" aria-label="Menyu"><a href="#brands">Brendlar</a><a href="#catalog">Katalog</a><a href="#about">Biz haqimizda</a></nav>
+    <a class="logo" href="#top" aria-label="Natural Tea"><img src="logo.png" alt="Natural Tea" width="72" height="76"></a>
+    <nav class="mnav r" aria-label="Aloqa"><a href="#contact">Aloqa</a><a class="btn tg" href="https://t.me/Fayzullo_adc" target="_blank" rel="noopener">Buyurtma</a></nav>
   </div>
 </header>
 
 <main>
-  <section class="intro">
-    <div class="wrap">
-      <h1>Choy katalogi</h1>
-      <p>Har bir mahsulot uchun dona narxi, 1 blokdagi soni va blok narxi ko'rsatilgan. Buyurtma uchun bizga yozing yoki qo'ng'iroq qiling.</p>
+  <section class="hero">
+    <svg class="leaf l1" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4C80 24 90 56 62 92 30 78 12 40 50 4z" fill="currentColor"/></svg>
+    <svg class="leaf l2" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4C80 24 90 56 62 92 30 78 12 40 50 4z" fill="currentColor"/></svg>
+    <div class="wrap hero-in">
+      <p class="eyebrow">Natural Tea</p>
+      <h1>Tabiiy choy, har bir piyolada</h1>
+      <p class="lead">Qora va yashil choy, kofe va boshqa mahsulotlar. Dona narxi, blokdagi soni va blok narxi bir joyda.</p>
+      <div class="hero-btns"><a class="btn gold" href="#catalog">Katalogni ko'rish</a><a class="btn ghost" href="https://t.me/Fayzullo_adc" target="_blank" rel="noopener">Buyurtma berish</a></div>
     </div>
   </section>
+  <section id="brands" class="wrap brands-sec">
+    <div class="sec-h"><h2>Brendlar</h2><div class="arrows"><button type="button" id="bp" aria-label="Orqaga">‹</button><button type="button" id="bn" aria-label="Oldinga">›</button></div></div>
+    <div class="bcar" id="bcar"></div>
+  </section>
 
-  <section id="catalog" class="wrap">
+  <section id="catalog" class="wrap"><div class="sec-h"><h2>Katalog</h2></div>
     <div class="tools">
       <label class="search"><span class="sr">Qidirish</span>
         <input id="q" type="search" placeholder="Mahsulot nomi bo'yicha qidirish…" autocomplete="off">
@@ -60,6 +69,18 @@
     </div>
     <div class="more"><button class="btn solid" id="more" type="button" hidden>Yana ko'rsatish</button></div>
   </section>
+  <section id="about" class="about"><div class="wrap about-in">
+    <div><h2>Biz haqimizda</h2><p>Natural Tea sifatli choyni ulgurji va chakana taklif qiladi: yashil va qora choy, paketli va sochma, kofe va boshqa mahsulotlar. Katalogdan kerakli mahsulotni tanlang va Telegram orqali buyurtma bering.</p></div>
+    <ul class="facts"><li><b>657+</b><span>mahsulot</span></li><li><b>60+</b><span>brend</span></li><li><b>2024</b><span>yildan</span></li></ul>
+  </div></section>
+  <section id="contact" class="wrap contact"><h2>Aloqa</h2>
+    <div class="cgrid">
+      <a class="ccard" href="https://t.me/Fayzullo_adc" target="_blank" rel="noopener"><b>Buyurtma</b><span>Telegram orqali yozing</span></a>
+      <a class="ccard" href="tel:+998999066662"><b>+998 99 906 66 62</b><span>Qo'ng'iroq qilish</span></a>
+      <a class="ccard" href="tel:+998775024444"><b>+998 77 502 44 44</b><span>Qo'ng'iroq qilish</span></a>
+      <a class="ccard" href="https://t.me/teanaturaluz" target="_blank" rel="noopener"><b>Telegram kanal</b><span>@teanaturaluz</span></a>
+      <a class="ccard" href="https://www.instagram.com/naturaltea.uz" target="_blank" rel="noopener"><b>Instagram</b><span>@naturaltea.uz</span></a>
+    </div></section>
 </main>
 
 <footer class="foot">
@@ -92,6 +113,6 @@
     </div>
   </div>
 </div>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

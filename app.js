@@ -15,7 +15,7 @@ function card(p){
    '<div class="info"><span class="tag">'+esc(p.brand)+'</span><h3>'+esc(p.name)+'</h3>'+
    '<div class="rows"><div><span>Dona narxi</span><b>'+fmt(p.price)+'</b></div>'+
    '<div><span>1 blokda</span><b>'+p.qty+' dona</b></div>'+
-   '<div class="big"><span>Blok narxi</span><b>'+fmt(p.block)+'</b></div></div></div>';
+   '<div class="big"><span>Blok narxi</span><b>'+fmt(p.block)+'</b></div></div><span class="ord" data-ord="1">Buyurtma berish</span></div>';
   var im=b.querySelector('img');
   if(im)im.addEventListener('error',function(){im.parentNode.innerHTML=NOIMG+(p.pack?'<span class="pk">'+esc(p.pack)+'</span>':'')});
   return b;
@@ -49,6 +49,7 @@ function more(){
 }
 function opts(sel,vals){vals.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;sel.appendChild(o)})}
 
+function tgLink(p){return 'https://t.me/Fayzullo_adc?text='+encodeURIComponent('Assalomu alaykum! Buyurtma bermoqchiman: '+p.name+' ('+fmt(p.price)+', blok: '+p.qty+' dona, '+fmt(p.block)+')')}
 function openM(p){
   $('m-img').innerHTML=p.img?'<img alt="'+esc(p.name)+'" src="'+p.img+'">':NOIMG;
   var im=$('m-img').querySelector('img');if(im)im.addEventListener('error',function(){$('m-img').innerHTML=NOIMG});
@@ -56,12 +57,12 @@ function openM(p){
   var rows=[['Dona narxi',fmt(p.price)],['1 blokda',p.qty+' dona'],['Blok narxi',fmt(p.block),1]];
   if(p.pack)rows.unshift(['Qadoq',p.pack]);
   $('m-prices').innerHTML=rows.map(function(r){return '<div'+(r[2]?' class="hl"':'')+'><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('');
-  $('m-tg').href='https://t.me/Fayzullo_adc?text='+encodeURIComponent('Assalomu alaykum! Buyurtma bermoqchiman: '+p.name+' ('+fmt(p.price)+', blok: '+p.qty+' dona, '+fmt(p.block)+')');
+  $('m-tg').href=tgLink(p);
   $('modal').hidden=false;document.body.style.overflow='hidden';$('mx').focus();
 }
 function closeM(){$('modal').hidden=true;document.body.style.overflow=''}
 
-fetch('data/products.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+fetch('data/products.json?v=3').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
   var cnt={};d.forEach(function(p){cnt[p.brand]=(cnt[p.brand]||0)+1});
   d.forEach(function(p){p.bgroup=cnt[p.brand]>=MINB?p.brand:'Boshqa brendlar';p.s=norm(p.name+' '+p.brand+' '+p.kind+' '+p.pack)});
   all=d;
@@ -70,8 +71,10 @@ fetch('data/products.json').then(function(r){if(!r.ok)throw new Error(r.status);
   brands.push('Boshqa brendlar');
   opts($('kind'),kinds);opts($('brand'),brands);
   var ch=$('chips');
-  brands.slice(0,12).forEach(function(b){var c=document.createElement('button');c.type='button';c.className='chip';c.dataset.v=b;c.textContent=b;
-    c.addEventListener('click',function(){state.brand=state.brand===b?'':b;$('brand').value=state.brand;apply()});ch.appendChild(c)});
+  var bc=$('bcar');
+  brands.forEach(function(b){var n=b==='Boshqa brendlar'?d.filter(function(p){return p.bgroup===b}).length:cnt[b];var c=document.createElement('button');c.type='button';c.className='bcard chip';c.dataset.v=b;c.innerHTML='<b>'+esc(b)+'</b><span>'+n+' ta mahsulot</span>';
+    c.addEventListener('click',function(){state.brand=state.brand===b?'':b;$('brand').value=state.brand;apply();if(state.brand)$('catalog').scrollIntoView({behavior:'smooth'})});bc.appendChild(c)});
+  $('bp').addEventListener('click',function(){bc.scrollBy({left:-420,behavior:'smooth'})});$('bn').addEventListener('click',function(){bc.scrollBy({left:420,behavior:'smooth'})});
   apply();
 }).catch(function(e){
   $('count').textContent="Katalogni yuklab bo'lmadi. Sahifani yangilang.";
@@ -85,7 +88,7 @@ $('brand').addEventListener('change',function(){state.brand=this.value;apply()})
 $('sort').addEventListener('change',function(){state.sort=this.value;apply()});
 $('more').addEventListener('click',more);
 $('reset').addEventListener('click',function(){state={q:'',kind:'',brand:'',sort:'def'};$('q').value='';$('kind').value='';$('brand').value='';$('sort').value='def';apply()});
-$('grid').addEventListener('click',function(e){var c=e.target.closest('.card');if(!c)return;var id=+c.dataset.id;for(var i=0;i<all.length;i++)if(all[i].id===id){openM(all[i]);break}});
+$('grid').addEventListener('click',function(e){var c=e.target.closest('.card');if(!c)return;var id=+c.dataset.id;if(e.target.closest('[data-ord]')){for(var j=0;j<all.length;j++)if(all[j].id===id){window.open(tgLink(all[j]),'_blank','noopener');break}return}for(var i=0;i<all.length;i++)if(all[i].id===id){openM(all[i]);break}});
 $('mx').addEventListener('click',closeM);
 $('modal').addEventListener('click',function(e){if(e.target===this)closeM()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('modal').hidden)closeM()});
